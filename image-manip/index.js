@@ -100,12 +100,12 @@ class ImageManipluator {
             logger.info(`Stretching image to width: ${stretchWidth}, height: ${stretchHeight}`);
             if(vertical) {
                 if (ext === '.gif') {
-                    await sharp(imagePath, { animated: isAnimated }).resize({ height: stretchHeight, fit: sharp.fit.fill }).webp({ effort: 6, quality: 80 }).toFile(`./image-manip/${infile}-outfile.webp`, { animated: isAnimated });
+                    await sharp(imagePath, { animated: isAnimated }).webp({ effort: 6, quality: 80 }).resize({ height: stretchHeight, fit: sharp.fit.fill }).toFile(`./image-manip/${infile}-outfile.webp`, { animated: isAnimated });
                 } else await sharp(imagePath, { animated: isAnimated }).resize({ height: stretchHeight, fit: sharp.fit.fill }).toFile(`./image-manip/${infile}-outfile${ext}`, { animated: isAnimated });
             }
             else {
                 if (ext === '.gif') {
-                    await sharp(imagePath, { animated: isAnimated }).resize({ width: stretchWidth, fit: sharp.fit.fill }).webp({ effort: 6, quality: 80 }).toFile(`./image-manip/${infile}-outfile.webp`, { animated: isAnimated});
+                    await sharp(imagePath, { animated: isAnimated }).webp({ effort: 6, quality: 80 }).resize({ width: stretchWidth, fit: sharp.fit.fill }).toFile(`./image-manip/${infile}-outfile.webp`, { animated: isAnimated});
                 }
                 await sharp(imagePath, { animated: isAnimated }).resize({ width: stretchWidth, fit: sharp.fit.fill }).toFile(`./image-manip/${infile}-outfile${ext}`, { animated: isAnimated});
             }
