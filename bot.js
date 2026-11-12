@@ -28,6 +28,7 @@ const madComps = require('./madlibComponents.json');
 const drinks = require('./drinks.json');
 const food = require('./food.json');
 const commands = require('./commands.json');
+require('dotenv').config();
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent,
     GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildPresences, GatewayIntentBits.GuildVoiceStates, GatewayIntentBits.GuildMessageReactions] });
@@ -669,6 +670,22 @@ client.on(Events.MessageCreate, async msg => {
                     if(files[0]?.name) imgManip.stretch(files[0].url, msg.channel, { width: files[0]?.width, height: files[0]?.height }, multiplier, true);
                     else msg.channel.send('No attachment sent.');
                 }
+                if(str.toLowerCase().startsWith('circle')) {
+                    const files = [...msg.attachments.values()];
+                    const multiplier = str.split(' ')[1];
+                    if(files[0]?.name) imgManip.redCircle(files[0].url, msg.channel, { width: files[0]?.width, height: files[0]?.height });
+                    else msg.channel.send('No attachment sent.');
+                }
+
+                if(str.toLowerCase().startsWith('convert')) {
+                    const conversionArgs = str.split(' ').slice(1);
+                    let response = '';
+                    if(conversionArgs.length < 3) {
+                        msg.channel.send('Please provide two currency abbreviations and an amount. Example: `h.convert 100 usd cad`');
+                    }
+                    else msg.channel.send(currencyConvert(conversionArgs[0], conversionArgs[1], conversionArgs[2]));
+                }
+
                 if(str.toLowerCase().startsWith('num')) {
                     const numbers = [];
                     let max = Number(str.split(' ')[1]);
@@ -915,6 +932,17 @@ client.on(Events.MessageCreate, async msg => {
 
                 if(msg.embeds && msg.embeds.some(element => element?.provider?.name === 'Humble Bundle' || (element?.provider?.name === 'Steam' && randomProc(8, 10))))
                     msg.reply(`do you get paid for these links?`);
+                
+                if(msg?.attachments && msg.author.id === '189125614358364160') {
+                    const files = [...msg.attachments.values()];
+                    const fileIsForbidden = files.some(file => {
+                        return file?.name.toLowerCase().includes('beer_gif') || file?.name.toLowerCase().includes('beer gif') || file?.title.toLowerCase().includes('beer gif');
+                    });
+                    if(fileIsForbidden) {
+                        msg.delete();
+                        msg.channel.send(`${Math.floor(Math.random() * 6) + 1}`)
+                    }
+                }
             }
         }
     }
