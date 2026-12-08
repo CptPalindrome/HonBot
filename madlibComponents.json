@@ -435,6 +435,14 @@
         {
             "singular": "beer",
             "plural": "beers"
+        },
+        {
+            "singular": "gonkbrain",
+            "plural": "gonkbrains"
+        },
+        {
+            "singular": "medic bag",
+            "plural": "medic bags"
         }
     ],
     "people": [
@@ -541,7 +549,17 @@
         "The Kamikaze Hoodlum",
         "Johnny Test",
         "Bling Bling Boy",
-        "Jim Butler"
+        "Jim Butler",
+        "Thugnasty the Velociraptor",
+        "Stinky Pete",
+        "Cheesy Michael",
+        "Aurel Kumschat",
+        "Macho Man Randy Savage",
+        "Steve Harvey",
+        "Dr. Phil",
+        "Clippy",
+        "Kool-Aid Man",
+        "Purple Man"
     ],
     "locations": [
         "Brazil",
@@ -602,7 +620,14 @@
         "Designated Box Flattening Area",
         "You Nork",
         "Kongo Bongo",
-        "Pizza Atami"
+        "Pizza Atami",
+        "Presidental Emergency Operations Center",
+        "Misery Town",
+        "Vienna",
+        "Manitoba",
+        "Malta",
+        "the PUBG bridge",
+        "Pop Her Chicken Lane"
     ],
     "verbs": [
         {
@@ -989,6 +1014,11 @@
             "present": "quantify",
             "past": "quantified",
             "ing": "quantifying"
+        },
+        {
+            "present": "morb it up",
+            "past": "morbed it up",
+            "ing": "morbin it up"
         }
     ],
     "verbsIntransitive": [
@@ -1653,6 +1683,16 @@
             "regular": "mega",
             "er": "megaer",
             "est": "megaest"
+        },
+        {
+            "regular": "Swahili",
+            "er": "Swahilier",
+            "est": "Swahiliest"
+        },
+        {
+            "regular": "gigasmic",
+            "er": "more gigasmic",
+            "est": "most gigasmic"
         }
     ],
     "adverbs": [
@@ -2006,6 +2046,9 @@
         },
         {
             "s": "A Pepsi {n1}, a Coca-Cola {n2}. I don't give a damn."
+        },
+        {
+            "s": "Eh, not for nothin' {p1}, but ain't this a permanent {n1}?"
         }
     ],
     "key": {
