@@ -44,15 +44,17 @@ function help(command) {
         case 'conversion':
             return `There are conversions for metric units to freedom units. Currently supported: Celcius, Km, Kg and CAD to their American counterparts. Also chirps. Functions are noted by (abbreviated unit)2(abbreviated unit). **Ex: f2c 90 or km2mi 45**`
 
+        case 'image':
+        case 'images':
+            return `Image commands work on an image (png/jpg/gif/webp) sent as an attachment: **obl**, **zamch**, **stretch**, **vstretch**, **circle** and **speed** (gifs only). They can be **chained** in one message and run left to right, with any number going right after its command.\n**Ex: h.obl 2 circle** crunches the image then circles something. **h.zamch circle stretch 2** zooms, circles, then makes it wide.\nUp to 6 steps. Gifs stay animated. Use \`h.help <command>\` for each one.`
+
         case 'obl':
-            return `Absolutely destroy the quality of any png/jpg image send as an attachment. Customize the amount of obliteration with a number from 0.1 (less) to 50 (more). 5+ stops being intelligible. (Might take a second to process)`
         case 'obliterate':
-            return `Absolutely destroy the quality of any png/jpg image send as an attachment. Customize the amount of obliteration with a number from 0.1 (less) to 50 (more). 5+ stops being intelligible. (Might take a second to process)`
+            return `Absolutely destroy the quality of any image sent as an attachment. Customize the amount of obliteration with a number from 0.1 (less) to 50 (more). 5+ stops being intelligible. (Might take a second to process) Chainable with other image commands, see \`h.help image\`.`
 
         case 'zamch':
-            return `Zoom in and maintain the current hance.`
         case 'zoomandmaintaincurrenthance':
-            return `Zoom in and maintain the current hance.`
+            return `Zoom in and maintain the current hance. Chainable with other image commands, see \`h.help image\`.`
 
         case 'number':
             return `Get a random number generated between 0 and the max safe int (like 9 quadrillion). **Customize the maximum** by typing a number after the command. Type yet another number after that to specify how many you'd like to generate. **Ex: h.number 100 5** -Generates 5 numbers between 0 and 100`;
@@ -90,7 +92,19 @@ function help(command) {
             return `Tells you if the house is winning in regards to honbux gambling and by how much.`
 
         case 'stretch':
-            return `Stretch an image horizontally by a specified multiplier. Attach an image and use \`h.stretch <multiplier>\`. Example: \`h.stretch 2\` will double the width of the image.`
+            return `Stretch an image horizontally by a specified multiplier. Attach an image and use \`h.stretch <multiplier>\`. Example: \`h.stretch 2\` will double the width of the image. Use \`h.vstretch\` to stretch vertically instead. Chainable with other image commands, see \`h.help image\`.`
+        
+        case 'speed':
+            return `Speed up or slow down a gif. Attach a gif and use \`h.speed <multiplier>\`. Above 1 is faster, below 1 is slower (0.1 to 10, default 2). Example: \`h.speed 2\` plays twice as fast, \`h.speed 0.5\` plays at half speed. Really big speedups skip frames since gifs can't play faster than 50fps. Chainable with other image commands, see \`h.help image\`.`
+
+        case 'vstretch':
+            return `Stretch an image vertically by a specified multiplier. Attach an image and use \`h.vstretch <multiplier>\`. Chainable with other image commands, see \`h.help image\`.`
+
+        case 'circle':
+            return `Circles something random in red, complete with an arrow pointing at it. Attach an image and use \`h.circle\`. Put a number after it to change the circle size (0.25 to 5, default 1), e.g. \`h.circle 2\` for a circle twice as big. Chainable with other image commands, e.g. \`h.obl 2 circle\`. See \`h.help image\`.`
+
+        case 'blueman':
+            return `Posts a blue man.`;
         
         default:
             return `The prefix is \`h.\`. The full list of commands is viewable using \`h.commands\`. More info on the readme on github or by typing \`h.help <command name>\` for applicable commands. \nIf you were trying to get help for a command and got this instead, check your spelling.`;

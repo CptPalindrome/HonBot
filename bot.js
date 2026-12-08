@@ -42,7 +42,7 @@ let blacklistUsers = [];
 
 const imgManip = new ImageManipulator();
 
-const patchnoteText = `\`\`\`Oct 21th 2025\nYou can stretch images. Make em extra wiiiiiiide. Try it now with h.stretch! Put a number after it and it will multiply the width of the image by that amount. Note, if it goes too wide the image will probably fail to be made. If you want to, you can stretch images vertically with h.vstretch. \`\`\``;
+const patchnoteText = `\`\`\`Dec 8st 2026\nBig day fellas. It's not the honbux update (yet) but we do have some exciting stuff. First of all, all image manipulation functions (obl, zamch, stretch) can now be chained together, so you can do something like "h.stretch 2 zamch obl .5" and it will do them in sequence! New functions: h.speed, h.circle. These two image manipulation functions do what they sound like, and can be chained just like the pre-existing manipulations. You can use a number to affect either, more info h.help <cmd>. Another new function added: h.blueman. Posts a blue man, go figure. Other things added in this patch were backlock suggestions such as various madlib components like locations and people. Also a handful of new hoagies were added. They weren't named before so we came up with some apt names for them. I think that about covers it. Have fun! \`\`\``;
 
 client.on(Events.MessageCreate, async msg => {
     let hasPrefix = false;
@@ -646,33 +646,10 @@ client.on(Events.MessageCreate, async msg => {
                     msg.channel.send(help(cmnd));
                 }
 
-                if(str.toLowerCase().startsWith('obliterate') || str.toLowerCase().startsWith('obl')) {
+                // image commands (obl, zamch, stretch, vstretch, circle) can be chained: h.obl 2 circle stretch 3
+                if(imgManip.isImageCommand(str)) {
                     const files = [...msg.attachments.values()];
-                    const ratio = str.split(' ')[1] || 1;
-                    if(files[0]?.name) imgManip.obliterate(files[0].url, msg.channel, { width: files[0]?.width, height: files[0]?.height }, ratio);
-                    else msg.channel.send('No attachment sent.');
-                }
-                if(str.toLowerCase().startsWith('zoomandmaintaincurrenthance') || str.toLowerCase().startsWith('zamch')) {
-                    const files = [...msg.attachments.values()];
-                    if(files[0]?.name) imgManip.zoomCurrentHance(files[0].url, msg.channel, { width: files[0]?.width, height: files[0]?.height });
-                    else msg.channel.send('No attachment sent.');
-                }
-                if(str.toLowerCase().startsWith('stretch')) {
-                    const files = [...msg.attachments.values()];
-                    const multiplier = str.split(' ')[1];
-                    if(files[0]?.name) imgManip.stretch(files[0].url, msg.channel, { width: files[0]?.width, height: files[0]?.height }, multiplier);
-                    else msg.channel.send('No attachment sent.');
-                }
-                if(str.toLowerCase().startsWith('vstretch')) {
-                    const files = [...msg.attachments.values()];
-                    const multiplier = str.split(' ')[1];
-                    if(files[0]?.name) imgManip.stretch(files[0].url, msg.channel, { width: files[0]?.width, height: files[0]?.height }, multiplier, true);
-                    else msg.channel.send('No attachment sent.');
-                }
-                if(str.toLowerCase().startsWith('circle')) {
-                    const files = [...msg.attachments.values()];
-                    const multiplier = str.split(' ')[1];
-                    if(files[0]?.name) imgManip.redCircle(files[0].url, msg.channel, { width: files[0]?.width, height: files[0]?.height });
+                    if(files[0]?.name) imgManip.run(files[0].url, msg.channel, str);
                     else msg.channel.send('No attachment sent.');
                 }
 
@@ -843,6 +820,14 @@ client.on(Events.MessageCreate, async msg => {
                 if(str.toLowerCase().startsWith('miku')) {
                     // I'm not documenting this one because I'm lazy and it's secret iykyk type beat you feel me
                     msg.channel.send('oo ee oo');
+                }
+
+                if (str.toLowerCase().startsWith('blueman')) {
+                    const bluemanFiles = fs.readdirSync('./media/bluemen').filter(file => file.toLowerCase().endsWith('.gif'));
+                    if (bluemanFiles.length > 0) {
+                        const bluemanFile = bluemanFiles[Math.floor(Math.random() * bluemanFiles.length)];
+                        msg.channel.send({files: [new AttachmentBuilder(`./media/bluemen/${bluemanFile}`)]});
+                    }
                 }
             } //end of h. requirements
             else {
