@@ -1,0 +1,44 @@
+{
+  "honbuxData": [
+    {
+      "id": "167138850995437568",
+      "username": "captainpalindrome",
+      "honbalance": 11498,
+      "lostFromCfBux": -5500,
+      "gainedFromCfBux": 3000,
+      "gainedFromAddBux": 8000,
+      "gainedFromdaily": 889,
+      "lastDaily": 1716213971724,
+      "timesdailyused": 1,
+      "timesCfBuxused": 1,
+      "gainedFromDaily": 1666,
+      "timesDailyUsed": 4,
+      "timesCfBuxUsed": 70,
+      "timesWheelSpinUsed": 27,
+      "gainedFromWheelSpin": 12125,
+      "lostFromWheelSpin": -14500,
+      "lastWheelSpin": 1714514792822,
+      "lastCf": 1715879721319,
+      "gainedFromBailOut": 100,
+      "timesBailOutUsed": 1,
+      "timesLosingFromCfBux": 1
+    },
+    {
+      "id": "265567107280797696",
+      "username": "sermicsalot",
+      "honbalance": 100,
+      "lastDaily": 1713057411594,
+      "gainedFromBailOut": 100,
+      "timesBailOutUsed": 1
+    },
+    {
+      "id": "266744954922074112",
+      "username": "HonBot",
+      "honbalance": 100,
+      "gainedFromBailOut": 201,
+      "timesBailOutUsed": 3,
+      "lostFromAddBux": -1,
+      "timesAddBuxUsed": 1
+    }
+  ]
+}

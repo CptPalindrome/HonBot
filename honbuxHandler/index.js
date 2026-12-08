@@ -7,6 +7,7 @@ class HonbuxHelper {
         // this.coinflipper = new Coinflipper();
         // this.wheelHelper = new WheelHelper();
         this.init();
+        this.honbuxEmoji = '<:honbux:966533492030730340>'
     }
 
     init() {
@@ -91,8 +92,38 @@ class HonbuxHelper {
             const dailyReward = 500 * (dailyBoni);
             const modifyBuxResult = await this.modifyBux(author, dailyReward, source, false); // TODO: CHANGE BACK TO TRUE SO THAT IT HAS A COOLDOWN, TESTING PURPOSES ONLY!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
             const updatedUser = await this.getUser(author); // to trigger user creation if not exists
-            return `You received ${dailyReward} honbux from your daily! You're now at ${updatedUser.honbalance}.\n\n${modifyBuxResult ? modifyBuxResult : ''}`;
+            return `You received ${this.honbuxEmoji}**${dailyReward}** honbux from your daily! You're now at ${this.honbuxEmoji}**${updatedUser.honbalance}**.\n\n${modifyBuxResult ? modifyBuxResult : ''}`;
         }
+    }
+
+    async work(author) {
+        const source = 'Work';
+        const userdata = await this.getUser(author);
+        const hasPermit = this.getItemLevel(userdata, { name: 'Work Permit' }) >= 1;
+
+        if (!hasPermit) {
+            return 'You need to buy a Work Permit from the shop before you can start working.';
+        }
+
+        const upgrades = this.getUpgrades(userdata);
+        const workCooldownMs = 8 * 60 * 60 * 1000;
+        const lastWork = userdata?.cooldowns?.[source];
+
+        if (lastWork && Date.now() - lastWork < workCooldownMs) {
+            const remainingMs = workCooldownMs - (Date.now() - lastWork);
+            const hours = Math.floor(remainingMs / (60 * 60 * 1000));
+            const minutes = Math.floor((remainingMs % (60 * 60 * 1000)) / (60 * 1000));
+            return `You still feel a bit drained from your last shift. Come back in ${hours}h ${minutes}m.`;
+        }
+
+        const workBonus = upgrades.filter((upgrade) => upgrade.effect?.source === source)
+            .map((upgrade) => (upgrade.effect.value || 0) * upgrade.level)
+            .reduce((acc, curr) => acc + curr, 0);
+        const workReward = Math.round(200 * (1 + workBonus));
+        const modifyBuxResult = await this.modifyBux(author, workReward, source, true);
+        const updatedUser = await this.getUser(author);
+
+        return `You clocked in and earned ${this.honbuxEmoji}**${workReward}** honbux from your Honjob! You're now at ${this.honbuxEmoji}**${updatedUser.honbalance}**.\n\n${modifyBuxResult ? modifyBuxResult : ''}`;
     }
 
     async store(author) {
@@ -136,7 +167,7 @@ class HonbuxHelper {
             } else prereqMet = true;
             // Filter out max level items
             // console.log(this.getItemLevel(userData, item), item.maxLevel);
-            if ((item.maxLevel && this.getItemLevel(userData, item) <= item.maxLevel) && prereqMet) {
+            if ((item.maxLevel && this.getItemLevel(userData, item) < item.maxLevel) && prereqMet) {
                 return item;
             }
             return null;

@@ -32,6 +32,55 @@
             ]
         },
         {
+            "itemId": "workpermit",
+            "name": "Work Permit",
+            "description": "Unlocks the h.work command so you can earn Honbux from scheduled work shifts.",
+            "maxLevel": 1,
+            "basePrice": 500,
+            "type": "upgrade",
+            "effect": {
+                "source": "Work",
+                "value": 0
+            },
+            "prerequisites": []
+        },
+        {
+            "itemId": "work1",
+            "name": "Mechanical Arms",
+            "description": "Shiny chrome arms to lift more and faster. Boosts your work payout by 10% (additive) per level.",
+            "maxLevel": 20,
+            "basePrice": 500,
+            "type": "upgrade",
+            "effect": {
+                "source": "Work",
+                "value": 0.1
+            },
+            "prerequisites": [
+                {
+                    "item": "Work Permit",
+                    "level": 1
+                }
+            ]
+        },
+        {
+            "itemId": "work2",
+            "name": "Split Personality Augment",
+            "description": "Split your existence to improve productivity even further. Boosts your work payout by 20% (additive) per level. Stacks with the Mechanical Arms upgrade.",
+            "maxLevel": 10,
+            "basePrice": 6000,
+            "type": "upgrade",
+            "effect": {
+                "source": "Work",
+                "value": 0.20
+            },
+            "prerequisites": [
+                {
+                    "item": "Mechanical Arms",
+                    "level": 10
+                }
+            ]
+        },
+        {
             "itemId": "coinoddsupgrade",
             "name": "Coin Flipster Gloves",
             "description": "A pair of gloves for...flipping coins?",

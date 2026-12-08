@@ -28,7 +28,6 @@ const madComps = require('./madlibComponents.json');
 const drinks = require('./drinks.json');
 const food = require('./food.json');
 const commands = require('./commands.json');
-require('dotenv').config();
 
 const client = new Client({ intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildMessages, GatewayIntentBits.MessageContent,
     GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildPresences, GatewayIntentBits.GuildVoiceStates, GatewayIntentBits.GuildMessageReactions] });
@@ -866,7 +865,11 @@ client.on(Events.MessageCreate, async msg => {
                 }
 
                 if(str.toLowerCase().startsWith('daly')) {
-                    const result = await honbuxHelper.daily(msg.author, msg);
+                    const result = await honbuxHelper.daily(msg.author);
+                    msg.channel.send(result);
+                }
+                if(str.toLowerCase().startsWith('work')) {
+                    const result = await honbuxHelper.work(msg.author)
                     msg.channel.send(result);
                 }
                 if(str.toLowerCase().startsWith('stoar')) {

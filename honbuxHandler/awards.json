@@ -131,6 +131,46 @@
             }
         },
         {
+            "awardId": "work1",
+            "name": "Clocked In",
+            "description": "Use Work 5 times.",
+            "categoryNum": 6,
+            "requirement": {
+                "type": "metrics.Work.timesUsed",
+                "value": 5
+            }
+        },
+        {
+            "awardId": "work2",
+            "name": "Punching the Clock",
+            "description": "Use Work 25 times.",
+            "categoryNum": 6,
+            "requirement": {
+                "type": "metrics.Work.timesUsed",
+                "value": 25
+            }
+        },
+        {
+            "awardId": "work3",
+            "name": "Working Overtime",
+            "description": "Use Work 100 times.",
+            "categoryNum": 6,
+            "requirement": {
+                "type": "metrics.Work.timesUsed",
+                "value": 100
+            }
+        },
+        {
+            "awardId": "work4",
+            "name": "Guy Who Works Too Hard",
+            "description": "Use Work 500 times.",
+            "categoryNum": 6,
+            "requirement": {
+                "type": "metrics.Work.timesUsed",
+                "value": 500
+            }
+        },
+        {
             "awardId": "stonk1",
             "name": "Stonkster",
             "description": "Made 1,000 Honbux from the stonk market.",

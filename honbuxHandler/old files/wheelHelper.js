@@ -1,4 +1,4 @@
-const randomProc = require("../utils/randomProc");
+const randomProc = require("../../utils/randomProc");
 
 class WheelHelper {
     constructor() {
