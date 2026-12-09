@@ -95,7 +95,7 @@ function help(command) {
             return `Stretch an image horizontally by a specified multiplier. Attach an image and use \`h.stretch <multiplier>\`. Example: \`h.stretch 2\` will double the width of the image. Use \`h.vstretch\` to stretch vertically instead. Chainable with other image commands, see \`h.help image\`.`
         
         case 'speed':
-            return `Speed up or slow down a gif. Attach a gif and use \`h.speed <multiplier>\`. Above 1 is faster, below 1 is slower (0.1 to 10, default 2). Example: \`h.speed 2\` plays twice as fast, \`h.speed 0.5\` plays at half speed. Really big speedups skip frames since gifs can't play faster than 50fps. Chainable with other image commands, see \`h.help image\`.`
+            return `Speed up or slow down a gif. Attach a gif and use \`h.speed <multiplier>\`. Above 1 is faster, below 1 is slower (minimum 0.1, no maximum, default 2). Example: \`h.speed 2\` plays twice as fast, \`h.speed 0.5\` plays at half speed. Really big speedups skip frames since gifs can't play faster than 50fps. Chainable with other image commands, see \`h.help image\`.`
 
         case 'vstretch':
             return `Stretch an image vertically by a specified multiplier. Attach an image and use \`h.vstretch <multiplier>\`. Chainable with other image commands, see \`h.help image\`.`

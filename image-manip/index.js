@@ -47,7 +47,7 @@ class ImageManipluator {
     }
 
     // "obl 2 > circle stretch 3" -> [{ name: 'obliterate', arg: 2 }, { name: 'circle' }, { name: 'stretch', arg: 3 }]
-    // separators like > | , are optional. Returns { error } if something can't be parsed.
+    // separators like > | , are optional and unknown words are skipped. Only the first MAX_STEPS steps are kept.
     parseSteps(str) {
         const tokens = str.toLowerCase().split(/[\s>|,]+/).filter(Boolean);
         const steps = [];
@@ -57,12 +57,10 @@ class ImageManipluator {
                 steps.push({ name });
             } else if (!isNaN(parseFloat(token)) && steps.length && steps[steps.length - 1].arg === undefined) {
                 steps[steps.length - 1].arg = parseFloat(token);
-            } else {
-                return { error: `Don't know what \`${token}\` is. Image commands: ${[...new Set(Object.values(STEP_ALIASES))].join(', ')}` };
             }
+            // anything else (unknown words, extra numbers) is ignored
         }
-        if (steps.length > MAX_STEPS) return { error: `Chill. Max ${MAX_STEPS} steps.` };
-        return { steps };
+        return steps.slice(0, MAX_STEPS);
     }
 
     // downloads the image once, runs each step on it in order, then sends the result
@@ -71,11 +69,7 @@ class ImageManipluator {
             channel.send('Invalid file type');
             return;
         }
-        const { steps, error } = this.parseSteps(str);
-        if (error) {
-            channel.send(error);
-            return;
-        }
+        const steps = this.parseSteps(str);
         const imagePath = await this.getImage(imageUrl);
         const infile = imagePath.match(/[^\\/]+$/)[0];
         const ext = path.extname(infile).toLowerCase();
@@ -181,14 +175,16 @@ class ImageManipluator {
     }
 
     // speeds up (mult > 1) or slows down (mult < 1) an animated image by scaling its frame delays.
-    // if frames would end up faster than MIN_FRAME_DELAY, frames get skipped instead (their time is added to the kept frame)
+    // if frames would end up faster than MIN_FRAME_DELAY, frames get skipped instead (their time is added to the kept frame).
+    // no upper limit: if it's so fast that fewer than 3 frames would be left, it becomes the first, middle and last frames
+    // at max speed
     async step_speed(img, mult = 2) {
         // nothing to speed up on a still image, so pass it through untouched
         if (!img.animated) {
             img.pipeline = sharp(img.buffer);
             return;
         }
-        const cleanedMult = Math.min(Math.max(mult, 0.1), 10);
+        const cleanedMult = Math.max(mult, 0.1);
         const meta = await sharp(img.buffer, { animated: true }).metadata();
         const pages = meta.pages || 1;
         const frameHeight = meta.pageHeight || meta.height;
@@ -199,11 +195,17 @@ class ImageManipluator {
         }).map(d => d / cleanedMult);
 
         // group frames so every output frame lasts at least MIN_FRAME_DELAY; the first frame of each group is kept
-        const groups = [];
+        let groups = [];
         for (let i = 0; i < pages; i++) {
             const group = { frame: i, delay: delays[i] };
             while (group.delay < MIN_FRAME_DELAY && i + 1 < pages) group.delay += delays[++i];
             groups.push(group);
+        }
+        // too fast for this gif's length: keep first, middle and last frames at max speed
+        // (gifs with fewer than 3 frames just keep all of theirs)
+        if (groups.length < Math.min(3, pages)) {
+            const keep = [...new Set([0, Math.floor((pages - 1) / 2), pages - 1])];
+            groups = keep.map(frame => ({ frame, delay: MIN_FRAME_DELAY }));
         }
         // gifs store delays in 10ms steps, so round the running total instead of each frame (e.g. 75ms frames
         // become 70/80/70/80...) to keep the overall length accurate instead of every frame rounding the same way
